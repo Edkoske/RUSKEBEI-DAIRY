@@ -15,10 +15,9 @@ Upload the entire `ruskebei-dairy` folder to Netlify, Cloudflare Pages, GitHub P
 ## Before publication
 
 - Replace illustrative stock photographs with authentic Ruskebei Dairy photographs.
+- Confirm the daily milk collection and processing percentages, including the reporting period, before publishing them.
 - Confirm and publish an official email address if one is available.
 - Confirm and add official operating hours.
 - Confirm and add official social media URLs.
-- Confirm the WhatsApp contact number and test the enquiry handoff on mobile and desktop.
+- Confirm the phone/WhatsApp number with the cooperative and test the enquiry handoff on mobile and desktop. The number is configured centrally in `js/script.js`.
 - Confirm all facility, partnership and operational claims with the cooperative.
-
-The confirmed public contact number used throughout the website is **0704 392 673**.

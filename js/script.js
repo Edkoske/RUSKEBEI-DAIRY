@@ -1,6 +1,23 @@
 (() => {
+  const CONTACT_DETAILS = Object.freeze({
+    whatsappNumber: '254704392673',
+    phoneDisplay: '0704 392 673'
+  });
+  const createWhatsAppUrl = message => {
+    const query = message ? `?text=${encodeURIComponent(message)}` : '';
+    return `https://wa.me/${CONTACT_DETAILS.whatsappNumber}${query}`;
+  };
+
   document.documentElement.classList.add('js');
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  document.querySelectorAll('[data-phone-link]').forEach(link => {
+    link.href = `tel:+${CONTACT_DETAILS.whatsappNumber}`;
+    link.textContent = CONTACT_DETAILS.phoneDisplay;
+  });
+  document.querySelectorAll('[data-whatsapp-link]').forEach(link => {
+    link.href = createWhatsAppUrl(link.dataset.whatsappMessage || '');
+  });
 
   const header = document.querySelector('.site-header');
   const toggle = document.querySelector('.nav-toggle');
@@ -59,6 +76,31 @@
     if (revealObserver) revealObserver.observe(el);
     else el.classList.add('visible');
   });
+
+  const stats = document.querySelector('.stats-grid');
+  const counterObserver = !prefersReducedMotion && 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      entry.target.querySelectorAll('.counter').forEach(counter => {
+        const target = Number(counter.dataset.target);
+        const suffix = counter.dataset.suffix || '';
+        const startValue = Math.max(1, Math.floor(target * 0.98));
+        const duration = 1300;
+        const startTime = performance.now();
+        counter.textContent = `${startValue.toLocaleString('en')}${suffix}`;
+        const tick = now => {
+          const progress = Math.min((now - startTime) / duration, 1);
+          const easedProgress = 1 - Math.pow(1 - progress, 3);
+          const value = Math.max(1, Math.round(startValue + (target - startValue) * easedProgress));
+          counter.textContent = `${value.toLocaleString('en')}${suffix}`;
+          if (progress < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+      });
+      counterObserver.unobserve(entry.target);
+    });
+  }, { threshold: 0.35 }) : null;
+  if (stats && counterObserver) counterObserver.observe(stats);
 
   const slides = Array.from(document.querySelectorAll('.hero-slide'));
   const dots = Array.from(document.querySelectorAll('.hero-dots button'));
@@ -160,6 +202,7 @@
         if (message) valid = false;
       });
       const status = form.querySelector('.form-status');
+      status.replaceChildren();
       if (!valid) {
         status.textContent = 'Please correct the highlighted fields.';
         fields.find(field => field.getAttribute('aria-invalid') === 'true')?.focus();
@@ -175,23 +218,35 @@
           messageLines.push(`${label}: ${value}`);
         }
       });
-      const whatsappUrl = `https://wa.me/254704392673?text=${encodeURIComponent(messageLines.join('\n'))}`;
-      window.location.assign(whatsappUrl);
+      const link = document.createElement('a');
+      link.href = createWhatsAppUrl(messageLines.join('\n'));
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = 'Open WhatsApp to review and send your enquiry';
+      status.append(document.createTextNode('Your enquiry is ready. '), link);
+    });
+
+    form.addEventListener('input', event => {
+      const field = event.target;
+      if (!field.matches('input, textarea, select')) return;
+      const error = field.parentElement.querySelector('.error');
+      if (error) error.textContent = '';
+      field.setAttribute('aria-invalid', 'false');
+      form.querySelector('.form-status').replaceChildren();
     });
   });
 
   document.querySelectorAll('[data-whatsapp]').forEach(button => {
     button.addEventListener('click', () => {
-      const number = '254704392673';
-      const message = encodeURIComponent('Hello Ruskebei Dairy F.C.S, I would like to make an enquiry.');
-      window.open(`https://wa.me/${number}?text=${message}`, '_blank', 'noopener');
+      const message = 'Hello Ruskebei Dairy F.C.S, I would like to make an enquiry.';
+      window.open(createWhatsAppUrl(message), '_blank', 'noopener');
     });
   });
 
   if (!document.querySelector('.whatsapp-float')) {
     const whatsapp = document.createElement('a');
     whatsapp.className = 'whatsapp-float';
-    whatsapp.href = 'https://wa.me/254704392673?text=' + encodeURIComponent('Hello Ruskebei Dairy F.C.S, I would like to make an enquiry.');
+    whatsapp.href = createWhatsAppUrl('Hello Ruskebei Dairy F.C.S, I would like to make an enquiry.');
     whatsapp.target = '_blank';
     whatsapp.rel = 'noopener';
     whatsapp.setAttribute('aria-label', 'Chat with Ruskebei Dairy on WhatsApp');

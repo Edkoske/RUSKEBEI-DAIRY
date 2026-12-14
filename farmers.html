@@ -3,7 +3,16 @@
 <head>
   <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Information for dairy farmers interested in Ruskebei Dairy cooperative membership and milk delivery in Londiani.">
+  <meta property="og:title" content="For Dairy Farmers | Ruskebei Dairy F.C.S">
+  <meta property="og:description" content="Learn how to enquire about cooperative membership and milk delivery in Londiani.">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Ruskebei Dairy F.C.S">
+  <meta property="og:url" content="https://ruskebei-dairy.vercel.app/farmers.html">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&amp;fit=crop&amp;w=1200&amp;q=85">
+  <meta name="twitter:card" content="summary_large_image">
   <title>For Dairy Farmers | Ruskebei Dairy F.C.S</title>
+  <link rel="canonical" href="https://ruskebei-dairy.vercel.app/farmers.html">
+  <link rel="icon" type="image/png" href="assets/ruskebei-dairy-favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
@@ -11,7 +20,7 @@
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header scrolled"><div class="container nav-wrap">
-    <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M24 4C17 13 10 21 10 29a14 14 0 0 0 28 0C38 21 31 13 24 4Z"/><path class="leaf" d="M24 29c2-8 7-12 14-13-1 8-5 13-14 13Z"/></svg></span><span><strong>RUSKEBEI DAIRY</strong><small>FARMERS COOPERATIVE</small></span></a>
+    <a class="brand brand-image" href="index.html" aria-label="Ruskebei Dairy home"><img src="assets/ruskebei-dairy-emblem.png" alt="Ruskebei Dairy Farmers Cooperative Society"></a>
     <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" aria-label="Open menu"><span></span><span></span><span></span></button>
     <nav class="main-nav" id="main-nav" aria-label="Main navigation"><a href="index.html">Home</a><a href="about.html">About Us</a><a href="products.html">Our Products</a><a class="active" href="farmers.html" aria-current="page">Farmers</a><a href="index.html#impact">Our Impact</a><a href="contact.html">Contact Us</a><a class="nav-cta" href="#enquiry">Join Our Cooperative</a></nav>
   </div></header>
@@ -19,7 +28,7 @@
     <section class="page-hero"><div class="container"><p class="eyebrow light">Our Farmers, Our Foundation</p><h1>Grow Better, Together</h1><p>Ruskebei Dairy works with dairy farmers in Londiani and surrounding communities through organised milk collection and cooperative development.</p></div></section>
     <section class="section" id="enquiry"><div class="container split">
       <div class="split-copy reveal"><p class="eyebrow">Farmer Information</p><h2>Your Role in the Dairy Value Chain</h2><p>Contact the cooperative to confirm membership requirements, milk delivery arrangements, fees and payment schedules before getting started.</p><div class="member-benefits"><div class="benefit"><strong>Milk Delivery</strong><br><span>Confirm collection points, times and acceptance procedures.</span></div><div class="benefit"><strong>Quality &amp; Hygiene</strong><br><span>Use clean containers and handle milk promptly.</span></div><div class="benefit"><strong>Best Practices</strong><br><span>Use responsible feeding, animal care and hygiene practices.</span></div><div class="benefit"><strong>Farmer Support</strong><br><span>Enquire about available training and development opportunities.</span></div></div></div>
-      <div class="form-wrap reveal"><h2>Express Interest</h2><p class="form-intro">Share a few details to prepare a message in WhatsApp. Review it there and tap Send to contact us.</p><form data-enquiry-form novalidate>
+      <div class="form-wrap reveal"><h2>Express Interest</h2><p class="form-intro">Share a few details to prepare a message. You can review it in WhatsApp before sending.</p><form data-enquiry-form novalidate>
         <div class="form-grid">
           <div class="field"><label for="farmer-name">Full name *</label><input id="farmer-name" name="name" type="text" autocomplete="name" required aria-describedby="farmer-name-error"><div class="error" id="farmer-name-error"></div></div>
           <div class="field"><label for="farmer-phone">Phone number *</label><input id="farmer-phone" name="phone" type="tel" autocomplete="tel" required aria-describedby="farmer-phone-error"><div class="error" id="farmer-phone-error"></div></div>
@@ -27,11 +36,11 @@
           <div class="field"><label for="milk-production">Estimated daily milk production</label><input id="milk-production" name="production" type="text" inputmode="decimal" placeholder="Litres per day" aria-describedby="milk-production-error"><div class="error" id="milk-production-error"></div></div>
           <div class="field full"><label for="farmer-message">Message</label><textarea id="farmer-message" name="message" placeholder="Tell us how you would like to participate" aria-describedby="farmer-message-error"></textarea><div class="error" id="farmer-message-error"></div></div>
         </div>
-        <button class="btn btn-primary" type="submit">Continue to WhatsApp</button><p class="privacy-note">This website does not store your details. They are added to a WhatsApp message for you to review and send.</p><div class="form-status" role="status"></div>
+        <button class="btn btn-primary" type="submit">Prepare WhatsApp Enquiry</button><p class="privacy-note">This website does not store your details. They are added to a WhatsApp message for you to review and send.</p><div class="form-status" role="status" aria-live="polite"></div>
       </form></div>
     </div></section>
   </main>
-  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer" href="index.html"><span class="brand-mark"><svg viewBox="0 0 48 48"><path d="M24 4C17 13 10 21 10 29a14 14 0 0 0 28 0C38 21 31 13 24 4Z"/><path class="leaf" d="M24 29c2-8 7-12 14-13-1 8-5 13-14 13Z"/></svg></span><span><strong>RUSKEBEI DAIRY</strong><small>FARMERS COOPERATIVE</small></span></a><p>Empowering farmers through organised milk collection, value addition and sustainable dairy opportunities.</p></div><div><h3>Quick Links</h3><a href="about.html">About Us</a><a href="products.html">Our Products</a><a href="farmers.html">For Farmers</a></div><div><h3>Contact</h3><p>Londiani CIDC<br>Kipkelion East<br>Kericho County, Kenya</p></div><div><h3>Stay Connected</h3><p>Official social media links to be confirmed.</p></div></div><div class="container footer-bottom"><p>© <span id="copyright-year"></span> Ruskebei Dairy F.C.S</p><p>Empowering Farmers, Transforming Dairy Farming.</p></div></footer>
+  <footer class="site-footer"><div class="container footer-grid"><div><a class="brand brand-footer brand-image" href="index.html" aria-label="Ruskebei Dairy home"><img src="assets/ruskebei-dairy-emblem.png" alt="Ruskebei Dairy Farmers Cooperative Society"></a><p>Empowering farmers through organised milk collection, value addition and sustainable dairy opportunities.</p></div><div><h3>Quick Links</h3><a href="about.html">About Us</a><a href="products.html">Our Products</a><a href="farmers.html">For Farmers</a></div><div><h3>Contact</h3><p>Londiani CIDC<br>Kipkelion East<br>Kericho County, Kenya<br><a data-phone-link href="tel:+254704392673">0704 392 673</a><br><a data-whatsapp-link href="https://wa.me/254704392673" target="_blank" rel="noopener">Chat on WhatsApp</a></p></div><div><h3>Stay Connected</h3><p>Official social media links to be confirmed.</p></div></div><div class="container footer-bottom"><p>© <span id="copyright-year"></span> Ruskebei Dairy F.C.S</p><p>Empowering Farmers, Transforming Dairy Farming.</p></div></footer>
   <button class="back-to-top" type="button" aria-label="Back to top">↑</button><script src="js/script.js"></script>
 </body>
 </html>
